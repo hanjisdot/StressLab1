@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StressLab - Bono Masaje</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8f9;
+      color: #333;
+    }
+    header {
+      background: #0a3d62;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header img {
+      max-height: 60px;
+    }
+    section {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1, h2 {
+      color: #0a3d62;
+    }
+    .cta {
+      background: #079992;
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .cta:hover {
+      background: #38ada9;
+    }
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    .success {
+      text-align: center;
+      color: green;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    footer {
+      background: #0a3d62; 
+      color: white; 
+      text-align: center; 
+      align-content: center; 
+      width: 100%; 
+      margin-top: 40px; 
+      position: fixed; 
+      bottom: 0;
+    }
+    iframe {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      margin-top: 20px;
+      height: 300px;
+      margin-bottom: 200px;
+    }
+    @media (max-width:600px){
+      section{padding:10px;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="logo-stresslab.png" alt="StressLab">
+  <strong style="color:white;"><h1>Cupón Exclusivo de Masaje 90 min</h1></strong>
+</header>
+
+<section>
+  <h2>Promoción Especial</h2>
+  <p>
+    Disfruta de un masaje <strong>terapéutico, relajante, antiestrés o deportivo</strong> 
+    de <strong>90 minutos</strong> con <strong>ventosas y aromaterapia gotas de lluvia</strong>.
+  </p>
+  <p><del style="font-size: 20px;">$1,500</del> <strong style="font-size:30px;">→ </strong><strong style="font-size:30px;color:#079992;">$900</strong></p>
+  <p><em>Válido durante septiembre, de lunes a viernes, en horarios disponibles.</em></p>
+  
+  <h2>Registra tus datos para obtener el Cupón</h2>
+
+  <form id="prospect-form">
+    <input type="text" id="nombre" placeholder="Tu nombre" required>
+    <input type="email" id="email" placeholder="Tu correo" required>
+    <input type="tel" id="telefono" placeholder="Tu celular" required>
+    <button type="submit" class="cta">¡Consigue el Cupón!</button>
+  </form>
+
+  <div id="mensaje" class="success"></div>
+</section>
+
+<section>
+  <h2>📍Ubicación</h2>
+  <p>Prolongación Avenida Álvaro Obregón #4019, Col. Amado Nervo, Culiacán, Sinaloa.</p>
+  <iframe 
+    src="https://maps.google.com/maps?width=100%&height=100%&hl=es&q=Álvaro Obregón 4019, Col. Amado Nervo, Culiacán, Sinaloa.&t=&z=14&ie=UTF8&iwloc=B&output=embed">
+  </iframe>
+</section>
+
+<footer>
+  <p><strong>WhatsApp:</strong> <a href="https://wa.me/526673250847" style="color:white;">667 325 0847</a></p>
+  <p><strong>Síguenos en:</strong> 
+    <a href="https://www.facebook.com/AkademiAMx?locale=es_LA" style="color:white;">Facebook</a> |  
+    <a href="https://www.instagram.com/akademiamx/" style="color:white;">Instagram</a> | 
+    <a href="https://www.tiktok.com/@academiamx" style="color:white;">TikTok</a>
+  </p>
+  <p><small>Tus datos están protegidos y no serán compartidos.</small></p>
+</footer>
+
+<script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbwe9JleIzDtM_esJJWZYCG9ze48_oHSzBeNdQ09QwsvJRrxRRBaSp2ZcYaT3JHFIVaUGQ/exec"; // reemplaza por tu URL de Apps Script
+  const form = document.getElementById("prospect-form");
+  const mensaje = document.getElementById("mensaje");
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const data = {
+      nombre: document.getElementById("nombre").value,
+      email: document.getElementById("email").value,
+      telefono: document.getElementById("telefono").value
+    };
+
+    fetch(scriptURL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: 'no-cors' // permite enviar sin CORS
+    })
+    .then(() => {
+      mensaje.innerText = "✅ ¡Registro exitoso! Recibirás tu cupón en tu correo y WhatsApp.";
+      form.reset();
+    })
+    .catch(() => {
+      mensaje.innerText = "❌ Ocurrió un error. Intenta de nuevo.";
+    });
+  });
+</script>
+
+</body>
+</html>
